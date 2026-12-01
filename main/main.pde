@@ -1,28 +1,60 @@
 PImage heroalive;
 PImage herodead;
 player p;
+wall [] w = new wall[15];
 boolean playing = true;
-boolean loose = true;
+boolean loose = false;
+color c;
 void setup(){
   size(400,400);
   heroalive = loadImage( "alive.png");
   herodead = loadImage( "dead.png");
   p = new player(heroalive);
+  w[0]  = new wall(158, 34, 5, 48);
+  w[1]  = new wall(207, 56, 104, 5);
+  w[2]  = new wall(257, 97, 5, 88);
+  w[3]  = new wall(189, 139, 140, 5);
+  w[4]  = new wall(122, 193, 5, 113);
+  w[5]  = new wall(167, 247, 95, 5);
+  w[6]  = new wall(212, 319, 5, 149);
+  w[7]  = new wall(248, 391, 77, 5);
+  w[8]  = new wall(284, 292, 5, 203);
+  w[9]  = new wall(221, 193, 131, 5);
+  w[10] = new wall(158, 184, 5, 23);
+  w[11] = new wall(221, 175, 131, 5);
+  w[12] = new wall(284, 103, 5, 149);
+  w[13] = new wall(236, 31, 101, 5);
+  w[14] = new wall(188, 22, 5, 23);
 }
 
 void draw(){
-  background(0);
-  if ( loose == true){
-    p.image=herodead;
+  background(noise(frameCount * 0.03) * 255, 255, 0);
+  p.display();
+   for(int i = 0; i < 15; i++){
+      w[i].display();
+      w[i].colision();
+      if(w[i].colision()){
+        println("Collision!!!!");
+        loose = true;
+        playing = false;
+      } 
   }
-  else{
+  
+  if (playing == true){
+    c = color(255);
+    p.move();
     p.image = heroalive;
   }
-  p.display();
-  p.move();
-  println(loose, p.vel.x);
+  if ( loose == true){
+    c = color (255, 0, 0);
+    p.image=herodead;
 }
-
-void mousePressed(){
-  loose =!loose;
+  }
+ 
+void keyPressed(){
+  if (key == 'r'){
+    loose = false;
+    playing = true;
+    p.pos.set(230, 310);
+  }
 }

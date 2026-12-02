@@ -12,10 +12,10 @@ class wall{
     rect(x,y,w,h);
   }
   boolean colision(){
-    return p.pos.x +10 > x - w/2.0 &&
-    p.pos.x - 10 < x + w/2.0 &&
-    p.pos.y + 10 > y - h/2.0 &&
-    p.pos.y - 10 < y + h/2.0;
+    return p.pos.x +8 > x - w/2.0 &&
+    p.pos.x - 8 < x + w/2.0 &&
+    p.pos.y + 8 > y - h/2.0 &&
+    p.pos.y - 8  < y + h/2.0;
     
   }
 }

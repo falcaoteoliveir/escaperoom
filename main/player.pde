@@ -1,10 +1,9 @@
 class player{
   PVector pos;
   PVector vel;
-  float ace = 1;
   PImage image;
   player(PImage iminicial){
-    pos = new PVector(230, 310);
+    pos = new PVector(250, 370);
     vel = new PVector(0, 0);
     image = iminicial;
     
@@ -12,7 +11,7 @@ class player{
   
   void move(){
     pos.add(vel);
-    vel.limit(3);
+    vel.limit(5);
     vel.mult(0.95);
     
     if (keyPressed){
@@ -36,6 +35,14 @@ class player{
     imageMode(CENTER);
     image(image, pos.x, pos.y);
     popMatrix();
+  }
+  void reset(){
+    pos.set(250, 370);
+    vel.set(0, 0);
+    loose = false;
+    playing = true;
+    winning = false;
+    
   }
   
 }

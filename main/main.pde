@@ -4,6 +4,7 @@ player p;
 wall [] w = new wall[15];
 boolean playing = true;
 boolean loose = false;
+boolean winning;
 color c;
 void setup(){
   size(400,400);
@@ -28,20 +29,25 @@ void setup(){
 }
 
 void draw(){
-  background(noise(frameCount * 0.03) * 255, 255, 0);
+  background(c);
+  c = color (noise(frameCount * 0.03) * 255, 255, 255);
+  strokeWeight(5);
+  stroke(0, 255, 0);
+  line(160, 10, 185, 10);
+  strokeWeight(0);
   p.display();
+  println(mouseX,mouseY);
    for(int i = 0; i < 15; i++){
       w[i].display();
       w[i].colision();
       if(w[i].colision()){
-        println("Collision!!!!");
         loose = true;
         playing = false;
       } 
   }
   
   if (playing == true){
-    c = color(255);
+    c = color (noise(frameCount * 0.03) * 255, 255, 255);
     p.move();
     p.image = heroalive;
   }
@@ -49,12 +55,17 @@ void draw(){
     c = color (255, 0, 0);
     p.image=herodead;
 }
+ if ( p.pos.x < 185 && p.pos.x > 160 && p.pos.y <= 10){
+   winning = true;
   }
+ if( winning == true){
+   playing = false;
+   c = color(0, 255, 0);
+ } 
+}
  
 void keyPressed(){
   if (key == 'r'){
-    loose = false;
-    playing = true;
-    p.pos.set(230, 310);
+    p.reset();
   }
 }

@@ -6,6 +6,7 @@ boolean playing = true;
 boolean loose = false;
 boolean winning;
 color c;
+String state = "";
 void setup(){
   size(400,400);
   heroalive = loadImage( "alive.png");
@@ -50,10 +51,12 @@ void draw(){
     c = color (noise(frameCount * 0.03) * 255, 255, 255);
     p.move();
     p.image = heroalive;
+    state = "You can do it!";
   }
   if ( loose == true){
     c = color (255, 0, 0);
     p.image=herodead;
+    state ="YOU LOOSE:(";
 }
  if ( p.pos.x < 185 && p.pos.x > 160 && p.pos.y <= 10){
    winning = true;
@@ -61,7 +64,11 @@ void draw(){
  if( winning == true){
    playing = false;
    c = color(0, 255, 0);
+   state = "YOU WIN!";
  } 
+ fill(0);
+ textSize(25);
+ text(state, 10, 20);
 }
  
 void keyPressed(){

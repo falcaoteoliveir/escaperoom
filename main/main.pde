@@ -5,6 +5,7 @@ wall [] w = new wall[15];
 boolean playing = true;
 boolean loose = false;
 boolean winning;
+boolean up, down, left, right;
 color c;
 String state = "";
 void setup(){
@@ -56,7 +57,7 @@ void draw(){
   if ( loose == true){
     c = color (255, 0, 0);
     p.image=herodead;
-    state ="YOU LOOSE:(";
+    state ="YOU LOSE:(";
 }
  if ( p.pos.x < 185 && p.pos.x > 160 && p.pos.y <= 10){
    winning = true;
@@ -74,5 +75,31 @@ void draw(){
 void keyPressed(){
   if (key == 'r'){
     p.reset();
+  }
+  if (key == 'w'){
+    up = true;
+  }
+  if (key == 's'){
+    down = true;
+  }
+  if(key == 'a'){
+    left = true;
+  }
+  if (key == 'd'){
+    right = true;
+  }
+}
+void keyReleased(){
+  if (key == 'w'){
+    up = false;
+  }
+  if (key == 's'){
+    down = false;
+  }
+  if (key == 'a'){
+    left = false;
+  }
+  if (key == 'd'){
+    right = false;
   }
 }

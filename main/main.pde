@@ -2,6 +2,7 @@ PImage heroalive;
 PImage herodead;
 player p;
 wall [] w = new wall[15];
+ArrayList<firework> fire = new ArrayList<firework>();
 boolean playing = true;
 boolean loose = false;
 boolean winning;
@@ -61,11 +62,16 @@ void draw(){
 }
  if ( p.pos.x < 185 && p.pos.x > 160 && p.pos.y <= 10){
    winning = true;
+   fire.add(new firework(200, 200));
   }
  if( winning == true){
    playing = false;
    c = color(0, 255, 0);
    state = "YOU WIN!";
+   text("Press the mouse", 10, 70);
+   for (int i = 0; i < fire.size(); i++){
+     fire.get(i).display();
+   }
  } 
  fill(0);
  textSize(25);
@@ -102,4 +108,11 @@ void keyReleased(){
   if (key == 'd'){
     right = false;
   }
+}
+
+void mousePressed(){
+  if ( winning == true){
+    fire.add(new firework(mouseX, mouseY));
+  }
+  winning = true;
 }

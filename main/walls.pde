@@ -16,6 +16,5 @@ class wall{
     p.pos.x - 8 < x + w/2.0 &&
     p.pos.y + 8 > y - h/2.0 &&
     p.pos.y - 8  < y + h/2.0;
-    
   }
 }

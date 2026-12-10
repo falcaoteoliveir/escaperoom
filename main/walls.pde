@@ -11,6 +11,7 @@ class wall{
   void display(){
     //displays the walls
     fill(255, 0, 0);
+    noStroke();
     rectMode( CENTER);
     rect(x,y,w,h);
   }

@@ -23,7 +23,7 @@ class particle{
       //checks distance to generate a cool effect and save data
      if (dist < 150) {
       fill(cor);
-      strokeWeight(0);
+      noStroke();
       circle(pos.x, pos.y, 3);
   }
     }

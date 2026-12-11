@@ -54,6 +54,7 @@ class player{
     //makes it stop moving
     vel.set(0, 0);
     //changes game states
+    // i just repeatd one of the classes quizzes that i managed to make during class
     loose = false;
     playing = true;
     winning = false;

@@ -15,6 +15,7 @@ class wall{
     rectMode( CENTER);
     rect(x,y,w,h);
   }
+  // i used the coding gym exercise that makes a function(ismouseover) as reference, i didnt copy it, i just remind the logic and dont even remember which one is it
   boolean colision(){
     //check if the square is coliding with the walls
     return p.pos.x +8 > x - w/2.0 &&
